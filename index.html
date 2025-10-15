@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitsurugi Combos - Interactive Flowcharts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .combo-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .combo-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .card-node {
+            background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid #ffd700;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 300px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .card-image {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .card-node:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255,215,0,0.5);
+        }
+
+        .card-name {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            color: #ffd700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .card-action {
+            font-size: 0.95em;
+            color: #f0f0f0;
+        }
+
+        .generic-node {
+            background: linear-gradient(145deg, #2c3e50 0%, #34495e 100%);
+            border: 2px solid #95a5a6;
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 280px;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .end-board {
+            background: linear-gradient(145deg, #27ae60 0%, #229954 100%);
+            border: 3px solid #f39c12;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 300px;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid #ffd700;
+            margin: -5px auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .notes {
+            background: rgba(255,255,255,0.15);
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .notes strong {
+            color: #f39c12;
+        }
+
+        @media (max-width: 768px) {
+            .card-node, .generic-node, .end-board {
+                min-width: 250px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .combo-title {
+                font-size: 1.5em;
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: 5px;
+            font-weight: bold;
+        }
+
+        .badge.sr { background: #9b59b6; }
+        .badge.ur { background: #e74c3c; }
+        .badge.c { background: #34495e; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ Mitsurugi Combos ⚔️</h1>
+        <p class="subtitle">Visual flowcharts showing the play patterns for each combo line</p>
+
+        <!-- Combo 1: Habakiri / Pre-Preparation of Rites -->
+        <div class="combo-section">
+            <h2 class="combo-title">1. Habakiri / Pre-Preparation of Rites</h2>
+            
+            <div class="flowchart">
+                <div class="card-node">
+                    <img src="AmenoHabakirinoMitsurugi-ALIN-EN-SR-1E.png" alt="Ameno Habakiri no Mitsurugi" class="card-image">
+                    <div class="card-name">Ameno Habakiri no Mitsurugi <span class="badge sr">SR</span></div>
+                    <div class="card-action">Activate Habakiri from hand</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiPrayers-SUDA-EN-C-1E.png" alt="Mitsurugi Prayers" class="card-image">
+                    <div class="card-name">Mitsurugi Prayers <span class="badge c">C</span></div>
+                    <div class="card-action">Use Prayers → tribute Habakiri → add Aramasa & revive Saji</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsuruginoMikotoAramasa-ALIN-EN-SR-1E.png" alt="Mitsurugi no Mikoto Aramasa" class="card-image">
+                    <div class="card-name">Mitsurugi no Mikoto Aramasa <span class="badge sr">SR</span></div>
+                    <div class="card-action">Normal Aramasa → search Kusanagi</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="generic-node">
+                    <strong>Gallant Granite</strong><br/>
+                    Xyz w/ Saji → detach Aramasa → add Nibiru
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiRitual-SUDA-EN-UR-1E.png" alt="Mitsurugi Ritual" class="card-image">
+                    <div class="card-name">Mitsurugi Ritual <span class="badge ur">UR</span></div>
+                    <div class="card-action">Mitsurugi Ritual → Murakumo (use NSS + Kusanagi)</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="AmenoMurakumonoMitsurugi-SUDA-EN-UR-1E.png" alt="Ameno Murakumo no Mitsurugi" class="card-image">
+                    <div class="card-name">Ameno Murakumo no Mitsurugi <span class="badge ur">UR</span></div>
+                    <div class="card-action">Murakumo → add Mirror → self-revive</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="FutsunoMitamanoMitsurugi-SUDA-EN-SR-1E.png" alt="Futsu no Mitama no Mitsurugi" class="card-image">
+                    <div class="card-name">Futsu no Mitama no Mitsurugi <span class="badge sr">SR</span></div>
+                    <div class="card-action">Ritual again → summon Futsu using Murakumo</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiMirror-ALIN-EN-C-1E.png" alt="Mitsurugi Mirror" class="card-image">
+                    <div class="card-name">Mitsurugi Mirror <span class="badge c">C</span></div>
+                    <div class="card-action">Mirror → tribute Futsu → resummon Habakiri</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="end-board">
+                    🎯 End-board<br/>
+                    Photon Lord + I:P Masquerena + set Great Purification
+                </div>
+            </div>
+
+            <div class="notes">
+                <strong>Remember:</strong> Night Sword Serpent revives after the first ritual and links with Gallant Granite for I:P Masquerena, while Kusanagi recycles Mitsurugi Ritual to enable the second summon chain.
+            </div>
+        </div>
+
+        <!-- Combo 2: Aramasa Starter -->
+        <div class="combo-section">
+            <h2 class="combo-title">2. Aramasa Starter</h2>
+            
+            <div class="flowchart">
+                <div class="card-node">
+                    <img src="MitsuruginoMikotoAramasa-ALIN-EN-SR-1E.png" alt="Mitsurugi no Mikoto Aramasa" class="card-image">
+                    <div class="card-name">Mitsurugi no Mikoto Aramasa <span class="badge sr">SR</span></div>
+                    <div class="card-action">Normal Aramasa → search Habakiri</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="AmenoHabakirinoMitsurugi-ALIN-EN-SR-1E.png" alt="Ameno Habakiri no Mitsurugi" class="card-image">
+                    <div class="card-name">Ameno Habakiri no Mitsurugi <span class="badge sr">SR</span></div>
+                    <div class="card-action">Habakiri chain → summon Saji → add Ritual</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiRitual-SUDA-EN-UR-1E.png" alt="Mitsurugi Ritual" class="card-image">
+                    <div class="card-name">Mitsurugi Ritual <span class="badge ur">UR</span></div>
+                    <div class="card-action">Ritual → Habakiri (tribute NSS + Kusanagi)</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="generic-node">
+                    <strong>Gallant Granite</strong><br/>
+                    Xyz Aramasa + NSS → search Nibiru
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="AmenoMurakumonoMitsurugi-SUDA-EN-UR-1E.png" alt="Ameno Murakumo no Mitsurugi" class="card-image">
+                    <div class="card-name">Ameno Murakumo no Mitsurugi <span class="badge ur">UR</span></div>
+                    <div class="card-action">Second Ritual → summon Murakumo using Habakiri</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiPrayers-SUDA-EN-C-1E.png" alt="Mitsurugi Prayers" class="card-image">
+                    <div class="card-name">Mitsurugi Prayers <span class="badge c">C</span></div>
+                    <div class="card-action">Habakiri adds Prayers → tribute Murakumo → add Futsu & summon Saji</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiMirror-ALIN-EN-C-1E.png" alt="Mitsurugi Mirror" class="card-image">
+                    <div class="card-name">Mitsurugi Mirror <span class="badge c">C</span></div>
+                    <div class="card-action">Mirror → tribute Habakiri → summon Futsu</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="end-board">
+                    🎯 Board Setup<br/>
+                    I:P Masquerena + Murakumo + Futsu follow-up
+                </div>
+            </div>
+
+            <div class="notes">
+                <strong>Trigger notes:</strong> Murakumo recovers Mitsurugi Mirror, Futsu tutors Great Purification, and the revived Habakiri keeps ritual materials flowing.
+            </div>
+        </div>
+
+        <!-- Combo 3: Prayers-Only Line -->
+        <div class="combo-section">
+            <h2 class="combo-title">3. Prayers-Only Line</h2>
+            
+            <div class="flowchart">
+                <div class="card-node">
+                    <img src="MitsurugiPrayers-SUDA-EN-C-1E.png" alt="Mitsurugi Prayers" class="card-image">
+                    <div class="card-name">Mitsurugi Prayers <span class="badge c">C</span></div>
+                    <div class="card-action">Prayers → add Habakiri</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="AmenoHabakirinoMitsurugi-ALIN-EN-SR-1E.png" alt="Ameno Habakiri no Mitsurugi" class="card-image">
+                    <div class="card-name">Ameno Habakiri no Mitsurugi <span class="badge sr">SR</span></div>
+                    <div class="card-action">Habakiri → summon/tribute Saji → add Ritual</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiRitual-SUDA-EN-UR-1E.png" alt="Mitsurugi Ritual" class="card-image">
+                    <div class="card-name">Mitsurugi Ritual <span class="badge ur">UR</span></div>
+                    <div class="card-action">Ritual → resummon Habakiri (send NSS + Aramasa)</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="generic-node">
+                    <strong>Gallant Granite</strong><br/>
+                    NSS + Kusanagi → Xyz → search Nibiru
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="AmenoMurakumonoMitsurugi-SUDA-EN-UR-1E.png" alt="Ameno Murakumo no Mitsurugi" class="card-image">
+                    <div class="card-name">Ameno Murakumo no Mitsurugi <span class="badge ur">UR</span></div>
+                    <div class="card-action">Ritual → Murakumo</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="card-node">
+                    <img src="MitsurugiGreatPurification-SUDA-EN-C-1E.png" alt="Mitsurugi Great Purification" class="card-image">
+                    <div class="card-name">Mitsurugi Great Purification <span class="badge c">C</span></div>
+                    <div class="card-action">Habakiri GY → add Great Purification → link climb into I:P</div>
+                </div>
+
+                <div class="arrow"></div>
+
+                <div class="end-board">
+                    🎯 End-board<br/>
+                    I:P Masquerena ready for opponent's turn
+                </div>
+            </div>
+
+            <div class="notes">
+                <strong>Key follow-up:</strong> Hold Great Purification as interruption while I:P Masquerena converts into Knightmare Unicorn or S:P Little Knight on the opponent's turn.
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
